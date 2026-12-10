@@ -1,17 +1,20 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        ios_base::sync_with_stdio(0);
-        int l = 0 , r = 0 , maxi = 0;  
-        unordered_map<int,int> mp;
-        while(r < s.size()){
-            mp[s[r]]++;
-            while(mp[s[r]] > 1){
-                mp[s[l++]]--;
+        unordered_map<char,int> mp;
+        int l = 0 , r = 0 , n = s.size() , ans = 0;
+        while(r < n ){
+            while(r< n and mp[s[r]]<1){
+                mp[s[r]]++;
+                ans = max(ans, r-l+1);
+                r++;
             }
-            maxi = max(maxi , r-l + 1);
-            r++;
+            // cout<<r<<" ";
+            while(mp[s[r]]>=1){
+                mp[s[l]]--;
+                l++;
+            }
         }
-        return maxi;
+        return ans;
     }
 };
