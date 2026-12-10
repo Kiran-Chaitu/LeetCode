@@ -1,32 +1,25 @@
 class Solution {
 public:
-    int subarraysWithKDistinct(vector<int>& nums, int k) {
+    int solver(vector<int> &nums , int k){
+        int ans = 0 , n = nums.size() , l = 0 , r = 0;
         unordered_map<int,int> mp;
-        int l=0,r=0,ans=0,n=nums.size();
-        while(r<n){
+        while(r < n){
             mp[nums[r]]++;
-            while(l<=r and mp.size()>k){
+            r++;
+            // cout<<r<<" ";
+            while(mp.size() > k){
                 mp[nums[l]]--;
-                if(mp[nums[l]]<=0) mp.erase(nums[l]);
+                if(mp[nums[l]] == 0){
+                    mp.erase(nums[l]);
+                }
                 l++;
             }
-            ans+=r-l+1;
-            r++;
+            ans += (r-l);
         }
-        mp.clear();
-        int a = ans;
-        l=0,r=0,ans=0,n=nums.size();
-        while(r<n){
-            mp[nums[r]]++;
-            while(l<=r and mp.size()>k-1){
-                mp[nums[l]]--;
-                if(mp[nums[l]]<=0) mp.erase(nums[l]);
-                l++;
-            }
-            ans+=(r-l)+1;
-            r++;
-        }
-        int b = ans;
-        return a-b;
+        cout<<ans<<" ";
+        return ans;
+    }
+    int subarraysWithKDistinct(vector<int>& nums, int k) {
+        return solver(nums,k) - solver(nums,k-1);
     }
 };
