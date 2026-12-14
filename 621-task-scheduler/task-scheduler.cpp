@@ -1,20 +1,27 @@
 class Solution {
 public:
     int leastInterval(vector<char>& tasks, int n) {
-        vector<int> fr(26);
-        for(int i=0;i<tasks.size();i++){
-            fr[tasks[i]-65]++;
-        }
-        sort(fr.begin(),fr.end());
-        int mf=fr[25]-1;
-        int id = mf*n;
-        for(int i=24;i>=0;i--){
-            if(fr[i]>0){
-                if(mf < fr[i]) id-=mf;
-                else id-=fr[i];
+        priority_queue<int> pq;
+        unordered_map<int,int> mp;
+        for(int i : tasks) mp[i]++;
+        for(auto i : mp) pq.push(i.second);
+        int t = 0;
+        queue<pair<int,int>> q;
+        while(!pq.empty() || !q.empty()){
+            t++;
+            if(!pq.empty()){
+                int rem = pq.top();
+                pq.pop();
+                rem--;
+                if(rem > 0) q.push({rem,t+n});
             }
+
+            if(!(q.empty()) and (t == q.front().second)){
+                pq.push(q.front().first);
+                q.pop();
+            }
+
         }
-        if(id>0) return id+tasks.size();
-        else return tasks.size();
+        return t;
     }
 };
