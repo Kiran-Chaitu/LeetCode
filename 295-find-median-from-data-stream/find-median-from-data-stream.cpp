@@ -19,7 +19,7 @@ public:
     
     double findMedian() {
         if(lt.size() > rt.size()) return lt.top();
-        return (((double)lt.top() + (double)rt.top())/2.0);
+        return ((lt.top() + rt.top())/2.0);
     }
 };
 
