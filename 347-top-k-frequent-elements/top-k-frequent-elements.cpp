@@ -1,21 +1,17 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        ios_base::sync_with_stdio(0);
-        cin.tie(NULL);
-        unordered_map<int,int> mp;
-        for(int i=0;i<nums.size();i++){
-            mp[nums[i]]++;
-        }
         vector<int> ans;
-        vector<pair<int,int>> temp(mp.begin(),mp.end());
-        sort(temp.begin(),temp.end(),[](pair<int,int> &a , pair<int,int> &b){
-            return a.second > b.second;
-        });
-        for(auto i:temp){
-            if(k==0) break;
-            ans.push_back(i.first); 
-            k--;
+        unordered_map<int,int> mp;
+        for(int i : nums) mp[i]++;
+        priority_queue<pair<int,int>,vector<pair<int,int>> , greater<pair<int,int>>> pq;
+        for(auto i : mp){
+            pq.push({i.second,i.first});
+            if(pq.size() > k) pq.pop();
+        }
+        while(!pq.empty()){
+            ans.push_back(pq.top().second);
+            pq.pop();
         }
         return ans;
     }
