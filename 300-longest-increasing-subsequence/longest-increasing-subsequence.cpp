@@ -1,16 +1,18 @@
 class Solution {
 public:
-    int lengthOfLIS(vector<int>& nums){
-        int n = nums.size() , maxi =1;
-        vector<int> dp(n,1);
-        for(int i=0;i<n;i++){
-            for(int j=0;j<i;j++){
-                if(nums[j] < nums[i]){
-                    dp[i] = max(dp[i] , 1 + dp[j]);
-                }
-            }
-            maxi = max(maxi , dp[i]);
+    int solver(int i, int prev,vector<int> &nums,vector<vector<int>> &dp){
+        if(i >= nums.size()) return 0;
+        if(dp[i][prev+1]!=-1) return dp[i][prev+1];
+        int pick = 0 , unpick = 0;
+        if(prev == -1 || nums[i] > nums[prev]){
+            pick = 1 + solver(i+1 , i , nums, dp);
         }
-        return maxi;
+        unpick = solver(i+1 , prev , nums , dp);
+        return dp[i][prev+1] = max(pick,unpick);
+    }
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+        vector<vector<int>> dp(n,vector<int>(n,-1));
+        return solver(0,-1,nums,dp);
     }
 };
